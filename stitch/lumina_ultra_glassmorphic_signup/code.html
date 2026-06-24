@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sign Up | Lumina AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0A0E27;
+        }
+        .technical-grid {
+            background-image: linear-gradient(#1E2756 1px, transparent 1px), linear-gradient(90deg, #1E2756 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .glow-cyan {
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+        }
+        .refractive-border {
+            border: 1px solid rgba(0, 212, 255, 0.1);
+            position: relative;
+        }
+        .refractive-border::after {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.3), transparent, rgba(0, 212, 255, 0.05));
+            z-index: -1;
+            border-radius: inherit;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "success": "#10B981",
+                    "secondary-fixed-dim": "#d2bbff",
+                    "on-secondary": "#3f008e",
+                    "on-surface-variant": "#bbc9cf",
+                    "outline-variant": "#3c494e",
+                    "primary-container": "#00d4ff",
+                    "background": "#0e1417",
+                    "surface-container-low": "#161d1f",
+                    "secondary-fixed": "#eaddff",
+                    "inverse-on-surface": "#2b3134",
+                    "surface": "#0e1417",
+                    "background-chrome": "#0D1333",
+                    "tertiary": "#ffd9a1",
+                    "inverse-surface": "#dde3e7",
+                    "surface-variant": "#2f3639",
+                    "on-error-container": "#ffdad6",
+                    "on-error": "#690005",
+                    "error": "#ffb4ab",
+                    "warning": "#F59E0B",
+                    "outline": "#859398",
+                    "background-canvas": "#0A0E27",
+                    "on-secondary-container": "#c9aeff",
+                    "surface-bright": "#333a3d",
+                    "primary": "#a8e8ff",
+                    "surface-container": "#1a2123",
+                    "tertiary-fixed-dim": "#ffba3d",
+                    "surface-card": "#111638",
+                    "danger": "#EF4444",
+                    "secondary": "#d2bbff",
+                    "surface-hover": "#161D48",
+                    "on-tertiary-container": "#6c4900",
+                    "surface-container-high": "#242b2e",
+                    "text-primary": "#E2E8F0",
+                    "on-tertiary-fixed-variant": "#604100",
+                    "on-surface": "#dde3e7",
+                    "tertiary-container": "#feb528",
+                    "primary-fixed-dim": "#3cd7ff",
+                    "on-tertiary-fixed": "#281900",
+                    "on-secondary-fixed-variant": "#5a00c6",
+                    "text-secondary": "#94A3B8",
+                    "primary-fixed": "#b4ebff",
+                    "on-secondary-fixed": "#25005a",
+                    "secondary-container": "#6001d1",
+                    "surface-tint": "#3cd7ff",
+                    "on-primary-fixed-variant": "#004e5f",
+                    "surface-dim": "#0e1417",
+                    "surface-container-highest": "#2f3639",
+                    "border-base": "#1E2756",
+                    "inverse-primary": "#00677e",
+                    "error-container": "#93000a",
+                    "on-primary-container": "#00586b",
+                    "on-background": "#dde3e7",
+                    "on-tertiary": "#432c00",
+                    "surface-container-lowest": "#080f12",
+                    "on-primary-fixed": "#001f27",
+                    "tertiary-fixed": "#ffdeae",
+                    "on-primary": "#003642"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gap-component": "12px",
+                    "sidebar-width": "220px",
+                    "padding-content-v": "20px",
+                    "padding-content-h": "24px",
+                    "header-height": "60px",
+                    "gap-layout": "16px",
+                    "card-padding": "16px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-base": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "kpi-value": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "headline-sm": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "label-md": ["11px", {"lineHeight": "14px", "fontWeight": "400"}],
+                    "body-base": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "label-sm": ["10px", {"lineHeight": "12px", "fontWeight": "500"}],
+                    "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "kpi-value": ["26px", {"lineHeight": "32px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="min-h-screen relative overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- Technical Grid Overlay -->
+<div class="fixed inset-0 technical-grid opacity-[0.15] pointer-events-none"></div>
+<!-- Atmospheric Gradient -->
+<div class="fixed top-[-10%] right-[-10%] w-[60%] h-[60%] bg-primary-container/10 blur-[120px] rounded-full pointer-events-none"></div>
+<div class="fixed bottom-[-10%] left-[-10%] w-[50%] h-[50%] bg-secondary-container/10 blur-[120px] rounded-full pointer-events-none"></div>
+<!-- Navigation (Transactional Suppression Applied: Minimal Shell) -->
+<header class="fixed top-0 left-0 w-full h-[60px] px-8 md:px-24 flex items-center justify-between z-50">
+<div class="flex items-center gap-2">
+<span class="text-headline-md font-headline-md font-bold text-primary">Lumina</span>
+</div>
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="/">
+            Back to Home
+        </a>
+</header>
+<!-- Main Content Canvas -->
+<main class="relative min-h-screen flex items-center justify-center pt-[60px] px-6 pb-20">
+<div class="w-full max-w-md space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
+<!-- Branding/Headline -->
+<div class="text-center space-y-3">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-variant/40 rounded-full border border-outline-variant/30 text-label-sm font-label-sm text-primary uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container glow-cyan animate-pulse"></span>
+                    ENGINE V1.0 ACCESS
+                </div>
+<h1 class="text-[32px] md:text-[40px] leading-tight font-extrabold text-on-surface tracking-tight">
+                    Start building at the <span class="text-primary-container">speed of thought</span>
+</h1>
+<p class="text-body-sm font-body-sm text-on-surface-variant max-w-[320px] mx-auto">
+                    Join 25,000+ engineers building production-ready UIs in seconds.
+                </p>
+</div>
+<!-- Auth Card -->
+<div class="refractive-border bg-background-canvas/30 backdrop-blur-2xl rounded-lg p-8 space-y-6">
+<!-- Social Signups -->
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-2 px-4 py-2.5 border border-border-base rounded-lg text-label-md font-label-md text-on-surface hover:border-primary-container hover:text-primary-container transition-all group active:scale-95">
+<svg class="w-5 h-5 fill-current" viewbox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.43.372.823 1.102.823 2.222 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg>
+                        GitHub
+                    </button>
+<button class="flex items-center justify-center gap-2 px-4 py-2.5 border border-border-base rounded-lg text-label-md font-label-md text-on-surface hover:border-primary-container hover:text-primary-container transition-all group active:scale-95">
+<svg class="w-5 h-5 fill-current" viewbox="0 0 24 24"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.908 3.152-1.928 4.176-1.288 1.288-3.312 2.696-6.84 2.696-5.52 0-9.84-4.48-9.84-10s4.32-10 9.84-10c3.12 0 5.376 1.232 7.056 2.88l2.328-2.328C18.664 1.64 15.864 0 12.48 0 6.48 0 1.608 4.872 1.608 10.88s4.872 10.88 10.872 10.88c3.24 0 5.712-1.072 7.632-3.072 2.016-2.016 2.656-4.872 2.656-7.184 0-.68-.048-1.32-.144-1.96H12.48z"></path></svg>
+                        Google
+                    </button>
+</div>
+<div class="flex items-center gap-4 py-2">
+<div class="h-px flex-1 bg-border-base"></div>
+<span class="text-label-sm font-label-sm text-outline uppercase tracking-widest">or continue with email</span>
+<div class="h-px flex-1 bg-border-base"></div>
+</div>
+<!-- Form -->
+<form class="space-y-4" onsubmit="return false">
+<div class="space-y-1.5">
+<label class="text-label-sm font-label-sm text-on-surface-variant block uppercase tracking-wider" for="name">Full Name</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary-container transition-colors duration-200">person</span>
+<input class="w-full bg-background-canvas/50 border border-border-base rounded-lg py-2.5 pl-10 pr-4 text-body-base font-body-base text-on-surface placeholder:text-outline/50 focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container/20 transition-all duration-200" id="name" placeholder="John Doe" type="text"/>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-label-sm font-label-sm text-on-surface-variant block uppercase tracking-wider" for="email">Email Address</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary-container transition-colors duration-200">mail</span>
+<input class="w-full bg-background-canvas/50 border border-border-base rounded-lg py-2.5 pl-10 pr-4 text-body-base font-body-base text-on-surface placeholder:text-outline/50 focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container/20 transition-all duration-200" id="email" placeholder="john@company.com" type="email"/>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-label-sm font-label-sm text-on-surface-variant block uppercase tracking-wider" for="password">Password</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary-container transition-colors duration-200">lock</span>
+<input class="w-full bg-background-canvas/50 border border-border-base rounded-lg py-2.5 pl-10 pr-4 text-body-base font-body-base text-on-surface placeholder:text-outline/50 focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container/20 transition-all duration-200" id="password" placeholder="••••••••" type="password"/>
+</div>
+</div>
+<div class="flex items-start gap-3 py-2">
+<input class="mt-1 w-4 h-4 rounded border-border-base bg-background-canvas text-primary-container focus:ring-primary-container/40 focus:ring-offset-background-canvas" id="tos" type="checkbox"/>
+<label class="text-body-sm font-body-sm text-on-surface-variant" for="tos">
+                            I agree to the <a class="text-primary hover:underline transition-all" href="#">Terms of Service</a> and <a class="text-primary hover:underline transition-all" href="#">Privacy Policy</a>
+</label>
+</div>
+<button class="w-full bg-primary-container text-background-canvas font-bold py-3 rounded-lg flex items-center justify-center gap-2 glow-cyan hover:brightness-110 hover:shadow-[0_0_25px_rgba(0,212,255,0.6)] active:scale-[0.98] transition-all duration-200">
+                        Create Account
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</form>
+<p class="text-center text-body-sm font-body-sm text-on-surface-variant">
+                    Already have an account? <a class="text-primary-container hover:underline transition-all font-semibold" href="#">Sign in</a>
+</p>
+</div>
+<!-- Trust Badges -->
+<div class="pt-8 flex flex-wrap items-center justify-center gap-6 opacity-40 grayscale hover:grayscale-0 transition-all duration-500">
+<div class="flex items-center gap-1.5 grayscale invert">
+<svg class="h-5 w-auto" fill="currentColor" viewbox="0 0 24 24"><path d="M12 0L1.5 24h21L12 0z"></path></svg>
+<span class="font-bold text-[14px]">VERCEL</span>
+</div>
+<div class="flex items-center gap-1.5 grayscale invert">
+<svg class="h-4 w-auto" fill="currentColor" viewbox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H5v-2h10v2zm4-4H5v-2h14v2zm0-4H5V8h14v2z"></path></svg>
+<span class="font-bold text-[14px]">STRIPE</span>
+</div>
+<div class="flex items-center gap-1.5 grayscale invert">
+<svg class="h-5 w-auto" fill="currentColor" viewbox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm4.24 16L12 15.45 7.77 18l1.12-4.81-3.73-3.23 4.92-.42L12 5l2.02 4.54 4.92.42-3.73 3.23L16.23 18z"></path></svg>
+<span class="font-bold text-[14px]">LINEAR</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer (Transactional Minimal) -->
+<footer class="w-full py-10 px-8 md:px-24 flex flex-col md:flex-row justify-between items-center gap-4 opacity-50">
+<div class="text-label-sm font-label-sm text-on-surface-variant">
+            © 2024 Lumina. Built for the modern web.
+        </div>
+<div class="flex items-center gap-6">
+<a class="text-label-sm font-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Security</a>
+<a class="text-label-sm font-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Status</a>
+<a class="text-label-sm font-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Support</a>
+</div>
+</footer>
+<!-- Interactive Mouse Follow Gradient -->
+<div class="fixed top-0 left-0 w-[400px] h-[400px] bg-primary-container/5 blur-[100px] rounded-full pointer-events-none z-[-1] transition-transform duration-300 ease-out opacity-0" id="mouse-glow"></div>
+<script>
+        // Micro-interaction: Mouse glow follow
+        const glow = document.getElementById('mouse-glow');
+        window.addEventListener('mousemove', (e) => {
+            glow.style.opacity = '1';
+            const x = e.clientX - 200;
+            const y = e.clientY - 200;
+            glow.style.transform = `translate(${x}px, ${y}px)`;
+        });
+
+        // Micro-interaction: Input focus effects
+        const inputs = document.querySelectorAll('input');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.closest('.refractive-border')?.classList.add('shadow-[0_0_20px_rgba(0,212,255,0.05)]');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.closest('.refractive-border')?.classList.remove('shadow-[0_0_20px_rgba(0,212,255,0.05)]');
+            });
+        });
+    </script>
+</body></html>

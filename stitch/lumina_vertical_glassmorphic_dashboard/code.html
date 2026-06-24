@@ -1,0 +1,376 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Lumina Dashboard | Engineering Console</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+    /* Industrial Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0A0E27; }
+    ::-webkit-scrollbar-thumb { background: #1E2756; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #00D4FF; }
+
+    /* Ultra Glassmorphic Style */
+    .glass-surface {
+      background: rgba(17, 22, 56, 0.4);
+      backdrop-filter: blur(40px);
+      -webkit-backdrop-filter: blur(40px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-top-color: rgba(255, 255, 255, 0.1);
+      border-left-color: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Active Sidebar Item */
+    .nav-active {
+      color: #00D4FF;
+      background: rgba(0, 212, 255, 0.08);
+      border-right: 3px solid #00D4FF;
+    }
+
+    /* Glow Effects */
+    .cyan-glow:hover {
+      box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+    }
+
+    /* Technical Grid Background */
+    .tech-grid {
+      background-image: radial-gradient(#1E2756 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Code Editor Specifics */
+    .code-editor {
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      line-height: 1.6;
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-lowest": "#080f12",
+            "on-primary-fixed": "#001f27",
+            "tertiary-container": "#feb528",
+            "surface-container-highest": "#2f3639",
+            "on-tertiary-fixed-variant": "#604100",
+            "surface-variant": "#2f3639",
+            "success": "#10B981",
+            "primary": "#a8e8ff",
+            "surface-dim": "#0e1417",
+            "primary-fixed": "#b4ebff",
+            "border-base": "#1E2756",
+            "inverse-surface": "#dde3e7",
+            "on-secondary-container": "#c9aeff",
+            "inverse-on-surface": "#2b3134",
+            "on-secondary": "#3f008e",
+            "error-container": "#93000a",
+            "secondary-fixed-dim": "#d2bbff",
+            "on-error": "#690005",
+            "background-chrome": "#0D1333",
+            "surface-container": "#1a2123",
+            "on-secondary-fixed": "#25005a",
+            "tertiary": "#ffd9a1",
+            "outline": "#859398",
+            "secondary": "#d2bbff",
+            "background-canvas": "#0A0E27",
+            "on-primary-container": "#00586b",
+            "tertiary-fixed": "#ffdeae",
+            "secondary-container": "#6001d1",
+            "on-primary-fixed-variant": "#004e5f",
+            "on-background": "#dde3e7",
+            "surface-container-high": "#242b2e",
+            "warning": "#F59E0B",
+            "text-primary": "#E2E8F0",
+            "text-secondary": "#94A3B8",
+            "tertiary-fixed-dim": "#ffba3d",
+            "on-surface": "#dde3e7",
+            "surface-hover": "#161D48",
+            "on-error-container": "#ffdad6",
+            "inverse-primary": "#00677e",
+            "on-surface-variant": "#bbc9cf",
+            "on-primary": "#003642",
+            "primary-container": "#00d4ff",
+            "surface": "#0e1417",
+            "background": "#0e1417",
+            "surface-bright": "#333a3d",
+            "outline-variant": "#3c494e",
+            "secondary-fixed": "#eaddff",
+            "on-tertiary-container": "#6c4900",
+            "danger": "#EF4444",
+            "on-tertiary": "#432c00",
+            "surface-container-low": "#161d1f",
+            "surface-tint": "#3cd7ff",
+            "error": "#ffb4ab",
+            "surface-card": "#111638",
+            "primary-fixed-dim": "#3cd7ff",
+            "on-secondary-fixed-variant": "#5a00c6",
+            "on-tertiary-fixed": "#281900"
+          },
+          "borderRadius": {
+            "DEFAULT": "8px",
+            "lg": "8px",
+            "xl": "8px",
+            "full": "9999px"
+          },
+          "spacing": {
+            "sidebar-width": "220px",
+            "gap-layout": "16px",
+            "gap-component": "12px",
+            "card-padding": "16px",
+            "padding-content-v": "20px",
+            "header-height": "60px",
+            "padding-content-h": "24px"
+          },
+          "fontFamily": {
+            "label-md": ["Inter"],
+            "headline-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-base": ["Inter"],
+            "body-sm": ["Inter"],
+            "kpi-value": ["Inter"],
+            "headline-md": ["Inter"]
+          },
+          "fontSize": {
+            "label-md": ["11px", {"lineHeight": "14px", "fontWeight": "400"}],
+            "headline-sm": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+            "label-sm": ["10px", {"lineHeight": "12px", "fontWeight": "500"}],
+            "body-base": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+            "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+            "kpi-value": ["26px", {"lineHeight": "32px", "fontWeight": "700"}],
+            "headline-md": ["18px", {"lineHeight": "24px", "fontWeight": "600"}]
+          }
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-background-canvas text-text-primary selection:bg-primary-container selection:text-on-primary-fixed font-body-base overflow-hidden">
+<div class="flex h-screen w-full relative tech-grid">
+<!-- Sidebar Navigation -->
+<aside class="w-[220px] glass-surface h-full flex flex-col z-20 border-r border-border-base shrink-0">
+<div class="h-[60px] flex items-center px-6 border-b border-border-base">
+<span class="font-headline-md text-headline-md font-bold text-text-primary tracking-tight">Lumina</span>
+</div>
+<nav class="flex-1 py-6 px-2 space-y-1">
+<a class="nav-active flex items-center gap-3 px-4 py-2.5 rounded-sm transition-all duration-200 group" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard" data-weight="fill">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-sm text-text-secondary hover:bg-surface-hover hover:text-text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="folder">folder</span>
+<span class="font-label-md text-label-md">Projects</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-sm text-text-secondary hover:bg-surface-hover hover:text-text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="widgets">widgets</span>
+<span class="font-label-md text-label-md">Components</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-sm text-text-secondary hover:bg-surface-hover hover:text-text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="layers">layers</span>
+<span class="font-label-md text-label-md">Assets</span>
+</a>
+<div class="pt-6 pb-2 px-4 uppercase tracking-widest font-label-sm text-label-sm text-text-secondary/50">System</div>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-sm text-text-secondary hover:bg-surface-hover hover:text-text-primary transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<div class="p-4 border-t border-border-base">
+<div class="p-3 bg-background-chrome rounded-lg flex items-center gap-3 cursor-pointer hover:border-primary/50 border border-transparent transition-colors">
+<div class="w-8 h-8 rounded-full bg-gradient-to-br from-primary-container to-secondary-container flex items-center justify-center font-bold text-on-primary-fixed">
+            DE
+          </div>
+<div class="flex-1 overflow-hidden">
+<p class="text-label-md font-label-md truncate">demo@gmail.com</p>
+<p class="text-label-sm font-label-sm text-text-secondary">Free Tier</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area: Vertical Stack -->
+<main class="flex-1 flex flex-col min-w-0 relative z-10 h-full overflow-hidden">
+<!-- Top Navigation Bar -->
+<header class="h-[60px] glass-surface flex items-center justify-between px-6 border-b border-border-base shrink-0">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 text-text-secondary">
+<span class="material-symbols-outlined text-[18px]" data-icon="home">home</span>
+<span class="material-symbols-outlined text-[14px]" data-icon="chevron_right">chevron_right</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+<span class="material-symbols-outlined text-[14px]" data-icon="chevron_right">chevron_right</span>
+<span class="text-text-primary font-label-md font-semibold">Workspace Editor</span>
+</div>
+</div>
+<div class="flex items-center gap-gap-layout">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-text-secondary text-[18px]" data-icon="search">search</span>
+<input class="bg-background-chrome/50 border border-border-base rounded-full h-8 pl-10 pr-4 text-label-md font-label-md w-64 focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" placeholder="Search components..." type="text">
+</div>
+<button class="h-8 px-4 bg-primary-container text-on-primary-fixed rounded-lg font-label-md text-label-md font-bold uppercase tracking-wider cyan-glow transition-all active:scale-95">
+            Copy component</button>
+</div>
+</header>
+<!-- Vertical Scroll Content -->
+<div class="flex-1 p-padding-content-h flex flex-col gap-gap-layout overflow-y-auto">
+<!-- Input Area (Stack Item 1) -->
+<section class="glass-surface rounded-lg p-6 border border-border-base shrink-0">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="chat_bubble">chat_bubble</span>
+<h3 class="text-label-md font-semibold uppercase tracking-widest text-text-secondary">Describe your component</h3>
+</div>
+<div class="relative flex items-center">
+<textarea class="w-full bg-background-chrome/30 border border-border-base rounded-lg p-4 text-body-base focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all resize-none min-h-[100px]" placeholder="e.g. Create a responsive dashboard hero section with a dark industrial theme..."></textarea>
+<button class="absolute bottom-3 right-3 p-2 bg-primary-container text-on-primary-fixed rounded-lg cyan-glow transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="send">send</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Workspace Section (Stack Item 2) -->
+<div class="flex flex-col lg:flex-row gap-gap-layout flex-1 min-h-[600px] mb-6">
+<!-- Code Editor Panel -->
+<section class="flex-1 flex flex-col glass-surface rounded-lg overflow-hidden border border-border-base">
+<div class="flex items-center justify-between px-4 h-10 bg-background-chrome/60 border-b border-border-base">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="code">code</span>
+<span class="font-label-md text-label-md uppercase tracking-widest text-text-secondary">editor.tsx</span>
+</div>
+<div class="flex gap-1.5">
+<div class="w-2.5 h-2.5 rounded-full bg-border-base/50"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-border-base/50"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-border-base/50"></div>
+</div>
+</div>
+<div class="flex-1 overflow-auto p-6 code-editor bg-background-chrome/10">
+<pre class="text-body-sm font-body-sm"><code class="text-primary/70">import</code> <code class="text-secondary">React</code> <code class="text-primary/70">from</code> <code class="text-tertiary">'react'</code>;
+<code class="text-primary/70">import {</code> <code class="text-text-primary">Container, Button</code> <code class="text-primary/70">} from</code> <code class="text-tertiary">'@lumina/ui'</code>;
+
+<code class="text-primary/70">export const</code> <code class="text-secondary">HeroSection</code> <code class="text-primary/70">= () =&gt; {</code>
+  <code class="text-primary/70">return (</code>
+    <code class="text-text-secondary">&lt;</code><code class="text-success">Container</code> <code class="text-primary-fixed">className</code><code class="text-text-secondary">=</code><code class="text-tertiary">"industrial-grid"</code><code class="text-text-secondary">&gt;</code>
+      <code class="text-text-secondary">&lt;</code><code class="text-success">h1</code><code class="text-text-secondary">&gt;</code><code class="text-text-primary">System Overload Detected</code><code class="text-text-secondary">&lt;/</code><code class="text-success">h1</code><code class="text-text-secondary">&gt;</code>
+      <code class="text-text-secondary">&lt;</code><code class="text-success">Button</code> <code class="text-primary-fixed">variant</code><code class="text-text-secondary">=</code><code class="text-tertiary">"primary"</code><code class="text-text-secondary">&gt;</code>
+        <code class="text-text-primary">Initialize Sequence</code>
+      <code class="text-text-secondary">&lt;/</code><code class="text-success">Button</code><code class="text-text-secondary">&gt;</code>
+    <code class="text-text-secondary">&lt;/</code><code class="text-success">Container</code><code class="text-text-secondary">&gt;</code>
+  <code class="text-primary/70">);</code>
+<code class="text-primary/70">};</code>
+
+<code class="text-text-secondary/50">// Rendering industrial dashboard module v2.4.1</code>
+<code class="text-text-secondary/50">// Optimization: Backdrop-blur enabled</code>
+<code class="text-text-secondary/50">// Status: Authoritative Control Active</code></pre>
+</div>
+</section>
+<!-- Live Preview Panel -->
+<section class="flex-1 flex flex-col glass-surface rounded-lg overflow-hidden border border-border-base relative">
+<div class="flex items-center justify-between px-4 h-10 bg-background-chrome/60 border-b border-border-base">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-success text-[18px]" data-icon="visibility">visibility</span>
+<span class="font-label-md text-label-md uppercase tracking-widest text-text-secondary">Preview</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-label-sm font-label-sm text-text-secondary">1280 x 720</span>
+<span class="material-symbols-outlined text-text-secondary text-[16px] cursor-pointer hover:text-primary" data-icon="refresh">refresh</span>
+</div>
+</div>
+<div class="flex-1 bg-[#0A0E27] relative flex flex-col items-center justify-center p-8 overflow-hidden tech-grid">
+<div class="w-full max-w-sm glass-surface p-8 rounded-lg border border-primary/20 flex flex-col items-center text-center space-y-6 shadow-2xl">
+<div class="w-16 h-16 rounded-full border-2 border-primary flex items-center justify-center bg-primary/5">
+<span class="material-symbols-outlined text-primary text-[32px]" data-icon="bolt" data-weight="fill">bolt</span>
+</div>
+<div class="space-y-2">
+<h2 class="font-headline-md text-headline-md text-text-primary tracking-tight">System Status: Active</h2>
+<p class="text-body-sm text-text-secondary">All modules are operating within normal parameters. Real-time telemetry established.</p>
+</div>
+<button class="w-full h-11 bg-primary-container text-on-primary-fixed rounded-lg font-label-md text-label-md font-bold uppercase cyan-glow transition-all">Initialize System</button>
+</div>
+<!-- Properties Overlay / Floating Panel -->
+<div class="absolute right-6 bottom-6 w-56 glass-surface rounded-lg border border-border-base p-4 shadow-2xl">
+<h3 class="font-label-sm text-label-sm uppercase tracking-wider text-text-secondary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px]" data-icon="settings_input_component">settings_input_component</span>
+                  Properties
+                </h3>
+<div class="space-y-4">
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<span class="text-label-sm font-label-sm text-text-secondary/80 uppercase">Blur Depth</span>
+<span class="text-label-sm font-label-sm text-primary">24px</span>
+</div>
+<div class="h-1 bg-background-chrome rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-3/4 shadow-[0_0_8px_#00D4FF]"></div>
+</div>
+</div>
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<span class="text-label-sm font-label-sm text-text-secondary/80 uppercase">Opacity</span>
+<span class="text-label-sm font-label-sm text-primary">40%</span>
+</div>
+<div class="h-1 bg-background-chrome rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[40%] shadow-[0_0_8px_#00D4FF]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Footer / Status Bar -->
+<footer class="h-8 bg-background-chrome/90 backdrop-blur-md border-t border-border-base flex items-center justify-between px-6 z-20 shrink-0">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-success shadow-[0_0_8px_rgba(16,185,129,0.8)] animate-pulse"></span>
+<span class="text-label-sm font-label-sm text-text-secondary uppercase">Connected to Node-A</span>
+</div>
+<div class="flex items-center gap-2 text-text-secondary">
+<span class="material-symbols-outlined text-[14px]" data-icon="git_branch">art_track</span>
+<span class="text-label-sm font-label-sm">main*</span>
+</div>
+</div>
+<div class="flex items-center gap-4 text-text-secondary">
+<span class="text-label-sm font-label-sm">UTF-8</span>
+<span class="text-label-sm font-label-sm">Space: 2</span>
+<span class="text-label-sm font-label-sm font-semibold text-primary">Lumina AI v1.2.0</span>
+</div>
+</footer>
+</main>
+<!-- Layers Sidebar (Right) -->
+<aside class="w-[60px] glass-surface h-full flex flex-col border-l border-border-base z-20 shrink-0">
+<div class="h-[60px] flex items-center justify-center border-b border-border-base">
+<span class="material-symbols-outlined text-text-secondary" data-icon="account_tree">account_tree</span>
+</div>
+<div class="flex-1 flex flex-col items-center py-6 gap-8">
+<button class="p-2 text-primary bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-[22px]" data-icon="style">style</span>
+</button>
+<button class="p-2 text-text-secondary hover:text-text-primary transition-colors">
+<span class="material-symbols-outlined text-[22px]" data-icon="add_circle">add_circle</span>
+</button>
+<button class="p-2 text-text-secondary hover:text-text-primary transition-colors">
+<span class="material-symbols-outlined text-[22px]" data-icon="history">history</span>
+</button>
+<button class="p-2 text-text-secondary hover:text-text-primary transition-colors">
+<span class="material-symbols-outlined text-[22px]" data-icon="info">info</span>
+</button>
+</div>
+</aside>
+</div>
+<script>
+    // Micro-interactions and editor simulation
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+        e.preventDefault();
+        const notify = document.createElement('div');
+        notify.className = 'fixed bottom-12 right-6 glass-surface px-6 py-3 rounded-lg border border-success/30 text-success text-label-md font-label-md flex items-center gap-2 animate-bounce z-50';
+        notify.innerHTML = '<span class="material-symbols-outlined text-[20px]">check_circle</span> Changes synchronized';
+        document.body.appendChild(notify);
+        setTimeout(() => notify.remove(), 2500);
+      }
+    });
+  </script>
+
+
+</body></html>

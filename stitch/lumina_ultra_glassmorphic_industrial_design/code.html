@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lumina AI - UI Builder</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-lowest": "#080f12",
+                        "text-secondary": "#94A3B8",
+                        "on-secondary-fixed-variant": "#5a00c6",
+                        "on-secondary-fixed": "#25005a",
+                        "error-container": "#93000a",
+                        "surface-container-high": "#242b2e",
+                        "primary-fixed": "#b4ebff",
+                        "surface-variant": "#2f3639",
+                        "on-error-container": "#ffdad6",
+                        "success": "#10B981",
+                        "on-secondary-container": "#c9aeff",
+                        "on-tertiary-fixed": "#281900",
+                        "background": "#0e1417",
+                        "surface-container-low": "#161d1f",
+                        "on-primary-fixed": "#001f27",
+                        "primary": "#a8e8ff",
+                        "on-tertiary-container": "#6c4900",
+                        "inverse-primary": "#00677e",
+                        "tertiary-container": "#feb528",
+                        "surface-hover": "#161D48",
+                        "warning": "#F59E0B",
+                        "inverse-surface": "#dde3e7",
+                        "surface-tint": "#3cd7ff",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "border-base": "#1E2756",
+                        "surface-container-highest": "#2f3639",
+                        "inverse-on-surface": "#2b3134",
+                        "on-surface-variant": "#bbc9cf",
+                        "surface": "#0e1417",
+                        "tertiary-fixed": "#ffdeae",
+                        "on-tertiary-fixed-variant": "#604100",
+                        "surface-dim": "#0e1417",
+                        "on-background": "#dde3e7",
+                        "text-primary": "#E2E8F0",
+                        "outline": "#859398",
+                        "on-tertiary": "#432c00",
+                        "tertiary-fixed-dim": "#ffba3d",
+                        "secondary-container": "#6001d1",
+                        "tertiary": "#ffd9a1",
+                        "error": "#ffb4ab",
+                        "surface-card": "#111638",
+                        "primary-fixed-dim": "#3cd7ff",
+                        "danger": "#EF4444",
+                        "on-primary": "#003642",
+                        "background-chrome": "#0D1333",
+                        "outline-variant": "#3c494e",
+                        "surface-container": "#1a2123",
+                        "surface-bright": "#333a3d",
+                        "secondary-fixed": "#eaddff",
+                        "on-error": "#690005",
+                        "background-canvas": "#0A0E27",
+                        "on-surface": "#dde3e7",
+                        "primary-container": "#00d4ff",
+                        "secondary": "#d2bbff",
+                        "on-primary-fixed-variant": "#004e5f",
+                        "on-primary-container": "#00586b",
+                        "on-secondary": "#3f008e"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        full: "9999px"
+                    },
+                    spacing: {
+                        "padding-content-h": "24px",
+                        "sidebar-width": "220px",
+                        "gap-component": "12px",
+                        "gap-layout": "16px",
+                        "padding-content-v": "20px",
+                        "header-height": "60px",
+                        "card-padding": "16px"
+                    },
+                    fontFamily: {
+                        "headline-sm": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "kpi-value": ["Inter"],
+                        "body-base": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    fontSize: {
+                        "headline-sm": ["14px", { lineHeight: "20px", fontWeight: "600" }],
+                        "label-sm": ["10px", { lineHeight: "12px", fontWeight: "500" }],
+                        "kpi-value": ["26px", { lineHeight: "32px", fontWeight: "700" }],
+                        "body-base": ["13px", { lineHeight: "18px", fontWeight: "400" }],
+                        "headline-md": ["18px", { lineHeight: "24px", fontWeight: "600" }],
+                        "label-md": ["11px", { lineHeight: "14px", fontWeight: "400" }],
+                        "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }]
+                    }
+                }
+            }
+        };
+    </script>
+<style>
+        .grid-bg {
+            background-image: 
+                linear-gradient(to right, #1E2756 0.5px, transparent 0.5px),
+                linear-gradient(to bottom, #1E2756 0.5px, transparent 0.5px);
+            background-size: 48px 48px;
+        }
+        .glow-hover:hover {
+            box-shadow: 0 0 25px 0 rgba(0, 212, 255, 0.15);
+            transform: translateY(-2px);
+        }
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glass-surface {
+            background: rgba(17, 22, 56, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-background-canvas text-text-primary font-body-base min-h-screen grid-bg relative selection:bg-primary-container selection:text-background-canvas">
+<nav class="fixed top-0 w-full h-[60px] z-50 glass-surface border-b border-border-base flex items-center justify-between px-padding-content-h">
+<div class="flex items-center gap-gap-component">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">dataset</span>
+<span class="font-headline-md text-headline-md text-text-primary tracking-tight">Lumina</span>
+</div>
+<div class="hidden md:flex items-center gap-gap-layout">
+<a class="font-label-md text-label-md text-text-secondary hover:text-text-primary transition-colors" href="#">Features</a>
+<a class="font-label-md text-label-md text-text-secondary hover:text-text-primary transition-colors" href="#">Gallery</a>
+<a class="font-label-md text-label-md text-text-secondary hover:text-text-primary transition-colors" href="#">Tech Stack</a>
+</div>
+<div class="flex items-center gap-gap-component">
+<a class="font-label-md text-label-md text-text-secondary hover:text-text-primary hidden sm:block" href="#">Log In</a>
+<a class="font-label-md text-label-md bg-transparent border border-border-base text-text-primary px-3 py-1.5 rounded-lg hover:border-primary-container hover:text-primary-container transition-all" href="#">Sign Up</a>
+<button class="font-label-md text-label-md bg-primary-container text-background-canvas px-4 py-1.5 rounded-lg hover:bg-primary-fixed-dim transition-all shadow-[0_0_15px_rgba(0,212,255,0.3)]">Open App</button>
+</div>
+</nav>
+<main class="pt-[100px] pb-24 px-padding-content-h max-w-[1280px] mx-auto flex flex-col gap-24 relative z-10">
+<section class="flex flex-col items-center text-center mt-12 gap-6">
+<div class="flex items-center gap-2 border border-white/10 glass-surface rounded-full px-3 py-1 backdrop-blur-2xl">
+<div class="w-2 h-2 rounded-full bg-success shadow-[0_0_8px_rgba(16,185,129,0.6)]"></div>
+<span class="font-label-sm text-label-sm text-text-secondary tracking-widest uppercase">AI Engine Online — Lumina V1.0</span>
+</div>
+<div class="max-w-3xl flex flex-col gap-2">
+<h1 class="font-kpi-value text-[48px] md:text-[56px] leading-[1.1] text-text-primary">
+                    Build Beautiful Interfaces <span class="bg-gradient-to-r from-primary-container to-secondary-container text-gradient">at the Speed of Thought</span>
+</h1>
+<p class="font-body-base text-body-base text-text-secondary max-w-xl mx-auto mt-2 opacity-80">
+                    The premium AI UI component generator that writes production-ready React and Tailwind code from simple prompts. Describe it, preview it, copy it, ship it.
+                </p>
+</div>
+<div class="w-full max-w-4xl mt-8 rounded-xl glass-surface overflow-hidden shadow-2xl shadow-black/60 border border-border-base">
+<div class="h-8 bg-background-chrome/30 backdrop-blur-md border-b border-white/5 flex items-center px-4 gap-2">
+<div class="flex gap-1.5">
+<div class="w-2.5 h-2.5 rounded-full bg-danger opacity-60"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-warning opacity-60"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-success opacity-60"></div>
+</div>
+<div class="mx-auto flex items-center gap-2 text-text-secondary font-label-md text-label-md bg-background-canvas/50 px-3 py-0.5 rounded-full border border-white/5">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+                        sandbox.tsx
+                    </div>
+</div>
+<div class="p-8 flex flex-col md:flex-row gap-6 bg-background-canvas/20 items-center justify-center min-h-[300px]">
+<div class="glass-surface p-5 rounded-lg flex flex-col gap-3 w-full max-w-[240px] opacity-70 scale-95 border border-border-base">
+<span class="font-label-sm text-label-sm text-text-secondary uppercase">Hobby</span>
+<div class="font-kpi-value text-kpi-value text-text-primary">$0</div>
+<div class="flex flex-col gap-2 mt-2">
+<div class="flex items-center gap-2"><span class="material-symbols-outlined text-[14px] text-success">check</span><span class="font-label-md text-label-md text-text-secondary">1 project</span></div>
+<div class="flex items-center gap-2"><span class="material-symbols-outlined text-[14px] text-success">check</span><span class="font-label-md text-label-md text-text-secondary">Basic templates</span></div>
+</div>
+</div>
+<div class="glass-surface p-6 rounded-lg flex flex-col gap-3 w-full max-w-[260px] shadow-[0_0_30px_rgba(0,212,255,0.15)] border-primary-container/30 relative z-10">
+<div class="absolute -top-3 right-4 bg-primary-container text-background-canvas font-label-sm text-label-sm px-2 py-0.5 rounded-lg uppercase font-bold">Popular</div>
+<span class="font-label-sm text-label-sm text-primary-container uppercase font-bold tracking-wider">Pro Plan</span>
+<div class="font-kpi-value text-kpi-value text-text-primary">$19</div>
+<div class="flex flex-col gap-2 mt-2">
+<div class="flex items-center gap-2"><span class="material-symbols-outlined text-[14px] text-success">check</span><span class="font-label-md text-label-md text-text-primary font-medium">Unlimited projects</span></div>
+<div class="flex items-center gap-2"><span class="material-symbols-outlined text-[14px] text-success">check</span><span class="font-label-md text-label-md text-text-primary font-medium">Premium builder</span></div>
+</div>
+<button class="mt-4 w-full bg-primary-container text-background-canvas font-label-md text-label-md py-2.5 rounded-lg font-bold">Select Pro</button>
+</div>
+<div class="glass-surface p-5 rounded-lg flex flex-col gap-3 w-full max-w-[240px] opacity-70 scale-95 border border-border-base">
+<span class="font-label-sm text-label-sm text-text-secondary uppercase">Enterprise</span>
+<div class="font-kpi-value text-kpi-value text-text-primary">Custom</div>
+<div class="flex flex-col gap-2 mt-2">
+<div class="flex items-center gap-2"><span class="material-symbols-outlined text-[14px] text-success">check</span><span class="font-label-md text-label-md text-text-secondary">Custom SLA</span></div>
+<div class="flex items-center gap-2"><span class="material-symbols-outlined text-[14px] text-success">check</span><span class="font-label-md text-label-md text-text-secondary">Priority support</span></div>
+</div>
+</div>
+</div>
+<div class="border-t border-white/5 bg-background-chrome/20 backdrop-blur-xl p-4 flex justify-between items-center">
+<div class="flex items-center gap-2 font-label-sm text-label-sm text-text-secondary">
+<span class="material-symbols-outlined text-[14px] animate-pulse text-primary-container">auto_awesome</span>
+                        Generating CSS structure...
+                    </div>
+<div class="flex gap-2">
+<button class="bg-white/5 backdrop-blur-sm border border-white/10 px-3 py-1 rounded-lg font-label-md text-label-md text-text-primary hover:text-primary-container transition-colors">Preview</button>
+<button class="bg-white/5 backdrop-blur-sm border border-white/10 px-3 py-1 rounded-lg font-label-md text-label-md text-text-primary hover:text-primary-container transition-colors">&lt;/&gt; Code</button>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 mt-4">
+<button class="flex items-center gap-2 bg-primary-container text-background-canvas font-headline-sm text-headline-sm px-6 py-2.5 rounded-lg hover:brightness-110 transition-all shadow-[0_0_20px_rgba(0,212,255,0.4)]">
+<span class="material-symbols-outlined text-[18px]">bolt</span> Try Workspace Free
+                </button>
+<a class="font-headline-sm text-headline-sm text-text-secondary hover:text-text-primary transition-colors flex items-center gap-1.5" href="#">Explore Templates <span class="material-symbols-outlined text-[16px]">chevron_right</span></a>
+</div>
+<div class="flex items-center justify-center gap-6 mt-4 opacity-50">
+<div class="flex items-center gap-1.5 font-label-md text-label-md text-text-primary"><span class="material-symbols-outlined text-[14px] text-success">check</span> No Credit Card Required</div>
+<div class="flex items-center gap-1.5 font-label-md text-label-md text-text-primary"><span class="material-symbols-outlined text-[14px] text-success">check</span> Tailwind v4 Ready</div>
+<div class="flex items-center gap-1.5 font-label-md text-label-md text-text-primary"><span class="material-symbols-outlined text-[14px] text-success">check</span> Strict Accessibility</div>
+</div>
+</section>
+<section class="flex flex-col items-center gap-10">
+<div class="text-center flex flex-col gap-2">
+<span class="font-label-sm text-label-sm text-primary-container tracking-widest uppercase font-bold">Engine Specifications</span>
+<h2 class="font-kpi-value text-kpi-value text-text-primary">Everything you need to build faster</h2>
+<p class="font-body-base text-body-base text-text-secondary max-w-2xl mx-auto opacity-80">Scaffold full components in seconds. Lumina generates industry-standard interfaces that match your design token configuration perfectly.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gap-layout w-full max-w-5xl">
+<div class="md:col-span-2 glass-surface rounded-lg p-6 glow-hover transition-all flex flex-col gap-4 border-border-base/50">
+<div class="w-10 h-10 rounded-lg bg-primary-container/10 flex items-center justify-center border border-primary-container/20">
+<span class="material-symbols-outlined text-primary-container text-[20px]">electric_bolt</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-text-primary mb-1">Instant AI Compiling</h3>
+<p class="font-body-sm text-body-sm text-text-secondary">Input descriptions in plain English. The compiler maps keywords, selects optimized structural foundations, and builds elements instantly.</p>
+</div>
+<div class="mt-auto bg-background-canvas/40 backdrop-blur-md rounded-lg border border-white/5 p-3 font-mono text-[10px] text-text-secondary leading-relaxed">
+<div class="flex gap-1 mb-2">
+<div class="w-2 h-2 rounded-full bg-danger/50"></div>
+<div class="w-2 h-2 rounded-full bg-warning/50"></div>
+<div class="w-2 h-2 rounded-full bg-success/50"></div>
+</div>
+<span class="text-primary-container">&gt; lumina compile</span> "pricing card with glow"<br/>
+                        Analyzing intent... <span class="text-success">Done (12ms)</span><br/>
+                        Binding design tokens... <span class="text-success">Done (4ms)</span><br/>
+<span class="text-success">✓ Compilation successful. Code ready.</span>
+</div>
+</div>
+<div class="md:col-span-1 glass-surface rounded-lg p-6 glow-hover transition-all flex flex-col gap-4 border-border-base/50">
+<div class="w-10 h-10 rounded-lg bg-secondary-container/10 flex items-center justify-center border border-secondary-container/20">
+<span class="material-symbols-outlined text-secondary text-[20px]">palette</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-text-primary mb-1">Pixel-Perfect Design</h3>
+<p class="font-body-sm text-body-sm text-text-secondary">Designed around strict visual grids. Spacings, margins, shadows, and text hierarchies follow modern standard guidelines natively.</p>
+</div>
+<div class="mt-auto flex items-center justify-center gap-3 p-4 bg-background-canvas/40 backdrop-blur-md border border-white/5 rounded-lg">
+<div class="w-8 h-8 rounded-full bg-primary-container shadow-lg shadow-primary-container/20"></div>
+<div class="w-8 h-8 rounded-full bg-secondary shadow-lg shadow-secondary/20"></div>
+<div class="w-8 h-8 rounded-full bg-surface-variant border border-white/10"></div>
+</div>
+</div>
+<div class="md:col-span-1 glass-surface rounded-lg p-6 glow-hover transition-all flex flex-col gap-4 border-border-base/50">
+<div class="w-10 h-10 rounded-lg bg-warning/10 flex items-center justify-center border border-warning/20">
+<span class="material-symbols-outlined text-warning text-[20px]">smartphone</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-text-primary mb-1">Liquid Responsive Layouts</h3>
+<p class="font-body-sm text-body-sm text-text-secondary">Designed to adapt seamlessly. Grid columns, spacing paddings, and media styles scale from smartphones to desktop screens automatically.</p>
+</div>
+<div class="mt-auto flex justify-between px-4 py-2 border-t border-white/5 font-label-sm text-label-sm text-text-secondary">
+<span>Mobile</span>
+<span class="text-primary-container border-b border-primary-container pb-0.5 font-bold">Tablet</span>
+<span>Desktop</span>
+</div>
+</div>
+<div class="md:col-span-2 glass-surface rounded-lg p-6 glow-hover transition-all flex flex-col gap-4 border-border-base/50">
+<div class="w-10 h-10 rounded-lg bg-success/10 flex items-center justify-center border border-success/20">
+<span class="material-symbols-outlined text-success text-[20px]">code</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-text-primary mb-1">Production-Grade TypeScript</h3>
+<p class="font-body-sm text-body-sm text-text-secondary">No bloated inline scripts or dirty loops. The generated files feature typed React interfaces, clean layouts, and standard module exports.</p>
+</div>
+<div class="mt-auto bg-background-canvas/40 backdrop-blur-md rounded-lg border border-white/5 p-3 font-mono text-[10px] text-text-secondary leading-relaxed overflow-hidden">
+<span class="text-secondary">interface</span> <span class="text-primary-container">Props</span> {<br/>
+                          title: <span class="text-success">string</span>;<br/>
+                          items: <span class="text-success">string[]</span>;<br/>
+                        }<br/>
+<span class="text-secondary">export default function</span> FeatureGrid({ title }: Props) {
+                    </div>
+</div>
+</div>
+</section>
+<section class="flex flex-col items-center gap-10">
+<div class="text-center flex flex-col gap-2">
+<span class="font-label-sm text-label-sm text-secondary tracking-widest uppercase font-bold">Operations Pipeline</span>
+<h2 class="font-kpi-value text-kpi-value text-text-primary">How Lumina operates</h2>
+<p class="font-body-base text-body-base text-text-secondary max-w-xl mx-auto opacity-80">Go from a simple text description to production-ready React code in three streamlined steps.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gap-layout w-full max-w-5xl items-start">
+<div class="md:col-span-4 flex flex-col gap-4">
+<div class="glass-surface p-4 rounded-lg flex gap-3 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-all border-white/5 cursor-pointer">
+<span class="material-symbols-outlined text-text-secondary text-[20px]">edit_note</span>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-text-primary">Describe</h4>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1">Define component structure in natural language.</p>
+</div>
+</div>
+<div class="glass-surface p-4 rounded-lg flex gap-3 border-primary-container/30 bg-primary-container/10 relative shadow-[0_0_20px_rgba(0,212,255,0.1)]">
+<div class="absolute inset-y-0 left-0 w-1 bg-primary-container rounded-full"></div>
+<span class="material-symbols-outlined text-primary-container text-[20px]">visibility</span>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-primary-container">Preview</h4>
+<p class="font-body-sm text-body-sm text-text-primary mt-1">Sandboxed live compiling. Toggle screen sizes and inspect styles.</p>
+</div>
+</div>
+<div class="glass-surface p-4 rounded-lg flex gap-3 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-all border-white/5 cursor-pointer">
+<span class="material-symbols-outlined text-text-secondary text-[20px]">rocket_launch</span>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-text-primary">Ship</h4>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1">Zero-dependency code ready to paste.</p>
+</div>
+</div>
+</div>
+<div class="md:col-span-8 glass-surface rounded-xl overflow-hidden shadow-2xl border-white/10">
+<div class="h-8 bg-background-chrome/40 backdrop-blur-md border-b border-white/5 flex items-center px-4 justify-between">
+<div class="flex gap-1.5">
+<div class="w-2 h-2 rounded-full bg-danger opacity-60"></div>
+<div class="w-2 h-2 rounded-full bg-warning opacity-60"></div>
+<div class="w-2 h-2 rounded-full bg-success opacity-60"></div>
+</div>
+<div class="font-label-sm text-label-sm text-text-secondary uppercase font-medium">Live Preview</div>
+</div>
+<div class="p-8 bg-background-canvas/10 flex items-center justify-center min-h-[300px]">
+<div class="w-full max-w-lg flex flex-col gap-4">
+<div class="flex justify-between items-center pb-2 border-b border-white/5">
+<span class="font-label-sm text-label-sm text-text-secondary">Desktop view (1280px)</span>
+<div class="flex items-center gap-1 text-primary-container font-label-sm text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span> Live Sandbox</div>
+</div>
+<div class="grid grid-cols-3 gap-4">
+<div class="h-24 glass-surface bg-white/5 rounded-lg flex items-center justify-center relative overflow-hidden group">
+<div class="absolute top-2 left-2 w-4 h-4 bg-primary-container/20 rounded flex items-center justify-center font-label-sm text-label-sm text-primary-container">1</div>
+<div class="w-3/4 h-2 bg-surface-variant/40 rounded transition-all group-hover:w-full"></div>
+</div>
+<div class="h-24 glass-surface bg-white/5 rounded-lg flex items-center justify-center relative overflow-hidden group">
+<div class="absolute top-2 left-2 w-4 h-4 bg-secondary-container/20 rounded flex items-center justify-center font-label-sm text-label-sm text-secondary">2</div>
+<div class="w-1/2 h-2 bg-surface-variant/40 rounded transition-all group-hover:w-3/4"></div>
+</div>
+<div class="h-24 glass-surface bg-white/5 rounded-lg flex items-center justify-center relative overflow-hidden group">
+<div class="absolute top-2 left-2 w-4 h-4 bg-success/20 rounded flex items-center justify-center font-label-sm text-label-sm text-success">3</div>
+<div class="w-2/3 h-2 bg-surface-variant/40 rounded transition-all group-hover:w-full"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="flex flex-col items-center gap-10">
+<div class="text-center flex flex-col gap-2">
+<span class="font-label-sm text-label-sm text-text-secondary tracking-widest uppercase font-bold">Component Catalog</span>
+<h2 class="font-kpi-value text-kpi-value text-text-primary">Ready-made templates</h2>
+<p class="font-body-base text-body-base text-text-secondary max-w-xl mx-auto opacity-80">Choose from our pre-designed library or describe customization in the workspace sandbox.</p>
+<div class="flex items-center justify-center gap-4 mt-2">
+<span class="font-label-sm text-label-sm bg-primary-container text-background-canvas px-3 py-1 rounded-full font-bold shadow-lg shadow-primary-container/20">ALL</span>
+<span class="font-label-sm text-label-sm text-text-secondary hover:text-text-primary cursor-pointer transition-colors px-3 py-1">MARKETING</span>
+<span class="font-label-sm text-label-sm text-text-secondary hover:text-text-primary cursor-pointer transition-colors px-3 py-1">AUTH</span>
+<span class="font-label-sm text-label-sm text-text-secondary hover:text-text-primary cursor-pointer transition-colors px-3 py-1">DASHBOARD</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gap-layout w-full max-w-5xl">
+<!-- Hero Section Card -->
+<div class="glass-surface rounded-xl overflow-hidden group cursor-pointer border-white/5 hover:border-primary-container/30 transition-all shadow-xl hover:shadow-primary-container/5">
+<div class="h-[160px] bg-background-canvas/20 backdrop-blur-sm border-b border-white/5 p-4 flex flex-col items-center justify-center gap-3">
+<div class="w-full max-w-[120px] h-2 bg-surface-variant/30 rounded border border-white/5 border-dashed"></div>
+<div class="w-full max-w-[180px] h-4 bg-text-secondary/10 rounded"></div>
+<div class="w-full max-w-[200px] h-2 bg-surface-variant/30 rounded"></div>
+<div class="flex gap-2 mt-2">
+<div class="w-16 h-6 bg-primary-container/10 rounded-lg"></div>
+<div class="w-16 h-6 bg-surface-variant/20 rounded-lg"></div>
+</div>
+</div>
+<div class="p-4 flex justify-between items-start">
+<div>
+<h4 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-primary-container transition-colors">Hero Section</h4>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1 line-clamp-2">SaaS-style hero with headline, subheading, and CTA buttons.</p>
+</div>
+<span class="font-label-sm text-label-sm bg-primary-container/5 text-primary-container px-2 py-0.5 rounded-lg border border-primary-container/20 font-bold uppercase">MARKETING</span>
+</div>
+</div>
+<!-- Pricing Section Card -->
+<div class="glass-surface rounded-xl overflow-hidden group cursor-pointer border-white/5 hover:border-primary-container/30 transition-all shadow-xl hover:shadow-primary-container/5">
+<div class="h-[160px] bg-background-canvas/20 backdrop-blur-sm border-b border-white/5 p-4 flex items-end justify-center gap-2">
+<div class="w-12 h-20 bg-surface-variant/20 rounded-lg border border-white/5"></div>
+<div class="w-14 h-24 bg-primary-container/5 rounded-lg border border-primary-container/30 shadow-[0_0_15px_rgba(0,212,255,0.1)]"></div>
+<div class="w-12 h-20 bg-surface-variant/20 rounded-lg border border-white/5"></div>
+</div>
+<div class="p-4 flex justify-between items-start">
+<div>
+<h4 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-primary-container transition-colors">Pricing Section</h4>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1 line-clamp-2">Three-tier pricing with popular badge and feature lists.</p>
+</div>
+<span class="font-label-sm text-label-sm bg-primary-container/5 text-primary-container px-2 py-0.5 rounded-lg border border-primary-container/20 font-bold uppercase">MARKETING</span>
+</div>
+</div>
+<!-- Login Card -->
+<div class="glass-surface rounded-xl overflow-hidden group cursor-pointer border-white/5 hover:border-secondary-container/30 transition-all shadow-xl hover:shadow-secondary-container/5">
+<div class="h-[160px] bg-background-canvas/20 backdrop-blur-sm border-b border-white/5 p-4 flex items-center justify-center">
+<div class="w-32 h-36 glass-surface bg-white/5 rounded-lg border border-white/5 flex flex-col items-center gap-3 p-3">
+<div class="w-8 h-8 rounded-full bg-text-secondary/10 mt-2"></div>
+<div class="w-full h-2 bg-text-secondary/5 rounded mt-2"></div>
+<div class="w-full h-2 bg-text-secondary/5 rounded"></div>
+<div class="w-full h-6 bg-secondary-container/20 rounded-lg mt-auto"></div>
+</div>
+</div>
+<div class="p-4 flex justify-between items-start">
+<div>
+<h4 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-secondary-container transition-colors">Login Form</h4>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1 line-clamp-2">Clean login form with email/password and social auth.</p>
+</div>
+<span class="font-label-sm text-label-sm bg-secondary-container/5 text-secondary px-2 py-0.5 rounded-lg border border-secondary-container/20 font-bold uppercase">AUTH</span>
+</div>
+</div>
+<!-- Dashboard Widget Card -->
+<div class="glass-surface rounded-xl overflow-hidden group cursor-pointer border-white/5 hover:border-success/30 transition-all shadow-xl hover:shadow-success/5">
+<div class="h-[160px] bg-background-canvas/20 backdrop-blur-sm border-b border-white/5 p-4 flex items-center justify-center gap-2">
+<div class="w-1/2 h-24 bg-surface-variant/20 rounded-lg border border-white/5 flex flex-col justify-end p-2">
+<div class="w-full h-12 bg-text-secondary/5 rounded-lg"></div>
+</div>
+<div class="w-1/2 h-24 bg-success/5 rounded-lg border border-success/20 flex flex-col justify-end p-2">
+<div class="w-full h-8 bg-success/10 rounded-lg"></div>
+</div>
+</div>
+<div class="p-4 flex justify-between items-start">
+<div>
+<h4 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-success transition-colors">Dashboard Widget</h4>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1 line-clamp-2">Stats card with metrics, trend indicators, and mini chart.</p>
+</div>
+<span class="font-label-sm text-label-sm bg-success/5 text-success px-2 py-0.5 rounded-lg border border-success/20 font-bold uppercase">DASHBOARD</span>
+</div>
+</div>
+<!-- Bento Grid Card -->
+<div class="glass-surface rounded-xl overflow-hidden group cursor-pointer border-white/5 hover:border-primary-container/30 transition-all shadow-xl hover:shadow-primary-container/5">
+<div class="h-[160px] bg-background-canvas/20 backdrop-blur-sm border-b border-white/5 p-4 grid grid-cols-3 gap-2">
+<div class="col-span-2 row-span-2 bg-surface-variant/20 rounded-lg border border-white/5"></div>
+<div class="col-span-1 bg-surface-variant/20 rounded-lg border border-white/5"></div>
+<div class="col-span-1 bg-surface-variant/20 rounded-lg border border-white/5"></div>
+</div>
+<div class="p-4 flex justify-between items-start">
+<div>
+<h4 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-primary-container transition-colors">Bento Grid</h4>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1 line-clamp-2">Modern bento grid layout with varied card sizes.</p>
+</div>
+<span class="font-label-sm text-label-sm bg-primary-container/5 text-primary-container px-2 py-0.5 rounded-lg border border-primary-container/20 font-bold uppercase">MARKETING</span>
+</div>
+</div>
+<!-- Feature List Card -->
+<div class="glass-surface rounded-xl overflow-hidden group cursor-pointer border-white/5 hover:border-warning/30 transition-all shadow-xl hover:shadow-warning/5">
+<div class="h-[160px] bg-background-canvas/20 backdrop-blur-sm border-b border-white/5 p-4 flex flex-col gap-3 justify-center">
+<div class="flex items-center gap-3 w-full max-w-[200px] mx-auto glass-surface bg-white/5 p-2 rounded-lg border-white/10">
+<div class="w-6 h-6 rounded bg-text-secondary/10 flex-shrink-0"></div>
+<div class="w-full h-2 bg-text-secondary/5 rounded"></div>
+</div>
+<div class="flex items-center gap-3 w-full max-w-[200px] mx-auto glass-surface bg-white/5 p-2 rounded-lg border-white/10">
+<div class="w-6 h-6 rounded bg-text-secondary/10 flex-shrink-0"></div>
+<div class="w-full h-2 bg-text-secondary/5 rounded"></div>
+</div>
+</div>
+<div class="p-4 flex justify-between items-start">
+<div>
+<h4 class="font-headline-sm text-headline-sm text-text-primary group-hover:text-warning transition-colors">Feature List</h4>
+<p class="font-body-sm text-body-sm text-text-secondary mt-1 line-clamp-2">Icon-driven feature grid with descriptions.</p>
+</div>
+<span class="font-label-sm text-label-sm bg-warning/5 text-warning px-2 py-0.5 rounded-lg border border-warning/20 font-bold uppercase">CONTENT</span>
+</div>
+</div>
+</div>
+</section>
+<section class="flex flex-col items-center gap-8 mt-12">
+<div class="text-center flex flex-col gap-2">
+<span class="font-label-sm text-label-sm text-text-secondary tracking-widest uppercase font-bold">Infrastructure Specifications</span>
+<h2 class="font-kpi-value text-kpi-value text-text-primary">Built on modern foundations</h2>
+<p class="font-body-base text-body-base text-text-secondary max-w-xl mx-auto opacity-80">Integrating industry-standard libraries trusted by engineers at top tech companies.</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-3xl">
+<div class="glass-surface rounded-lg flex items-center justify-center p-4 gap-2 opacity-60 hover:opacity-100 transition-all border-white/5 group hover:border-white/20">
+<span class="font-label-sm text-label-sm text-text-primary uppercase tracking-widest font-bold group-hover:text-primary-container transition-colors">React 19</span>
+</div>
+<div class="glass-surface rounded-lg flex items-center justify-center p-4 gap-2 opacity-60 hover:opacity-100 transition-all border-white/5 group hover:border-white/20">
+<span class="font-label-sm text-label-sm text-text-primary uppercase tracking-widest font-bold group-hover:text-primary-container transition-colors">Next.js 14</span>
+</div>
+<div class="glass-surface rounded-lg flex items-center justify-center p-4 gap-2 opacity-60 hover:opacity-100 transition-all border-white/5 group hover:border-white/20">
+<span class="font-label-sm text-label-sm text-text-primary uppercase tracking-widest font-bold group-hover:text-primary-container transition-colors">TypeScript</span>
+</div>
+<div class="glass-surface rounded-lg flex items-center justify-center p-4 gap-2 opacity-60 hover:opacity-100 transition-all border-white/5 group hover:border-white/20">
+<span class="font-label-sm text-label-sm text-text-primary uppercase tracking-widest font-bold group-hover:text-primary-container transition-colors">Tailwind v4</span>
+</div>
+</div>
+<div class="w-full max-w-4xl glass-surface rounded-3xl p-12 mt-12 text-center flex flex-col items-center gap-6 shadow-2xl relative overflow-hidden border-white/10 group">
+<div class="absolute inset-0 bg-gradient-to-b from-primary-container/10 via-transparent to-transparent pointer-events-none group-hover:from-primary-container/15 transition-all"></div>
+<h2 class="font-kpi-value text-[32px] md:text-[40px] leading-tight text-text-primary z-10 relative">
+                    Start building <span class="text-primary-container">beautiful interfaces</span><br/>
+<span class="text-secondary-container">at the speed of thought</span>
+</h2>
+<p class="font-body-base text-body-base text-text-secondary max-w-md mx-auto z-10 relative opacity-80">
+                    Connect your ideas directly to high-fidelity, accessible UI code. Generate custom mockups, iterate layouts, and copy React templates instantly.
+                </p>
+<button class="flex items-center gap-2 bg-primary-container text-background-canvas font-headline-sm text-headline-sm px-8 py-3.5 rounded-lg hover:brightness-110 transition-all shadow-[0_0_30px_rgba(0,212,255,0.4)] z-10 relative mt-2 font-bold uppercase tracking-wide">
+<span class="material-symbols-outlined text-[20px]">rocket_launch</span> Open Sandbox Workspace
+                </button>
+</div>
+</section>
+</main>
+<footer class="bg-background-canvas/60 backdrop-blur-2xl w-full py-12 border-t border-white/5 z-10 relative">
+<div class="max-w-[1280px] mx-auto px-padding-content-h flex flex-col md:flex-row justify-between items-center gap-gap-layout">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">dataset</span>
+<span class="font-headline-sm text-headline-sm font-bold text-text-primary">Lumina AI</span>
+</div>
+<p class="font-label-sm text-label-sm text-text-secondary opacity-60">© 2024 Lumina AI. Designed for speed.</p>
+<div class="flex gap-6">
+<a class="font-label-sm text-label-sm text-text-secondary hover:text-primary-container transition-colors uppercase font-bold tracking-wider" href="#">GitHub</a>
+<a class="font-label-sm text-label-sm text-text-secondary hover:text-primary-container transition-colors uppercase font-bold tracking-wider" href="#">Twitter</a>
+<a class="font-label-sm text-label-sm text-text-secondary hover:text-primary-container transition-colors uppercase font-bold tracking-wider" href="#">Privacy</a>
+<a class="font-label-sm text-label-sm text-text-secondary hover:text-primary-container transition-colors uppercase font-bold tracking-wider" href="#">Terms</a>
+</div>
+</div>
+</footer>
+</body></html>
