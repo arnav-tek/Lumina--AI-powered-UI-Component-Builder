@@ -5,6 +5,7 @@ interface AppState {
   mobileMenuOpen: boolean;
   activeWorkspace: string;
   currentTheme: "dark" | "light";
+  activeTab: string;
   toggleSidebar: () => void;
   setSidebarCollapsed: (collapsed: boolean) => void;
   toggleMobileMenu: () => void;
@@ -12,6 +13,7 @@ interface AppState {
   setActiveWorkspace: (workspace: string) => void;
   toggleTheme: () => void;
   setTheme: (theme: "dark" | "light") => void;
+  setActiveTab: (tab: string) => void;
 }
 
 export const useStore = create<AppState>((set) => ({
@@ -19,11 +21,13 @@ export const useStore = create<AppState>((set) => ({
   mobileMenuOpen: false,
   activeWorkspace: "Lumina Studio",
   currentTheme: "dark",
+  activeTab: "dashboard",
   toggleSidebar: () => set((state) => ({ sidebarCollapsed: !state.sidebarCollapsed })),
   setSidebarCollapsed: (collapsed) => set({ sidebarCollapsed: collapsed }),
   toggleMobileMenu: () => set((state) => ({ mobileMenuOpen: !state.mobileMenuOpen })),
   setMobileMenuOpen: (open) => set({ mobileMenuOpen: open }),
   setActiveWorkspace: (workspace) => set({ activeWorkspace: workspace }),
+  setActiveTab: (tab) => set({ activeTab: tab }),
   toggleTheme: () =>
     set((state) => {
       const nextTheme = state.currentTheme === "dark" ? "light" : "dark";

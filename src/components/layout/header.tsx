@@ -4,100 +4,123 @@ import React from "react";
 import { useStore } from "@/lib/store";
 import { 
   Search, 
-  Bell, 
   Sun, 
   Moon, 
-  Menu, 
-  Sparkles,
-  Command,
-  HelpCircle,
-  Plus
+  ChevronRight,
+  ChevronLeft,
+  Copy,
+  Home,
+  Check
 } from "lucide-react";
-import { cn } from "@/lib/utils";
 
 export function Header() {
   const { 
     sidebarCollapsed, 
-    toggleMobileMenu, 
+    toggleSidebar, 
     currentTheme, 
-    toggleTheme 
+    toggleTheme,
+    activeTab
   } = useStore();
 
+  const [copied, setCopied] = React.useState(false);
+
+  const getBreadcrumbTitle = () => {
+    switch (activeTab) {
+      case "dashboard":
+        return "System Analytics";
+      case "studio":
+        return "Workspace Editor";
+      case "database":
+        return "Database Relations";
+      case "workflows":
+        return "Workflows Pipeline";
+      case "security":
+        return "Security & Audits";
+      case "settings":
+        return "System Settings";
+      default:
+        return "Workspace Editor";
+    }
+  };
+
+  const handleCopyCode = () => {
+    // Mock copying sandbox code
+    const codeSnippet = `export function GlowButton({ children }) {\n  return (\n    <button className="relative group px-6 py-2 bg-slate-950 border border-white/10 rounded-lg text-white transition-all hover:border-indigo-500/50 hover:shadow-[0_0_15px_-3px_rgba(99,102,241,0.4)]">\n      <span className="relative z-10">{children}</span>\n    </button>\n  );\n}`;
+    navigator.clipboard.writeText(codeSnippet);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
   return (
-    <header className={cn(
-      "sticky top-0 z-10 flex h-16 w-full items-center justify-between border-b border-border/40 bg-background/65 px-4 backdrop-blur-md transition-all duration-300",
-      sidebarCollapsed ? "lg:pl-20" : "lg:pl-68"
-    )}>
-      {/* Search Input Box */}
-      <div className="flex flex-1 items-center gap-4">
-        {/* Mobile menu trigger */}
+    <header className="h-[60px] glass-surface flex items-center justify-between px-6 border-b border-border-base shrink-0 z-30 select-none">
+      
+      {/* Left side: Sidebar Toggle & Breadcrumbs */}
+      <div className="flex items-center gap-4 min-w-0">
+        
+        {/* Toggle sidebar button */}
         <button
-          onClick={toggleMobileMenu}
-          className="flex h-9 w-9 items-center justify-center rounded-lg border border-border/40 bg-card hover:bg-accent text-muted-foreground hover:text-foreground lg:hidden transition-colors"
-          aria-label="Toggle menu"
+          onClick={toggleSidebar}
+          className="flex h-8 w-8 items-center justify-center rounded-lg border border-border-base bg-background-chrome/40 hover:bg-surface-hover text-text-secondary hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container shrink-0 cursor-pointer"
+          aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
         >
-          <Menu className="h-5 w-5" />
+          {sidebarCollapsed ? <ChevronRight className="h-4.5 w-4.5" /> : <ChevronLeft className="h-4.5 w-4.5" />}
         </button>
 
-        {/* Command Menu Input Mock */}
-        <div className="relative hidden max-w-md flex-1 md:block">
-          <Search className="absolute top-2.5 left-3 h-4 w-4 text-muted-foreground" />
-          <input
-            type="text"
-            placeholder="Search dashboard or run action..."
-            className="h-9 w-full rounded-lg border border-border/40 bg-card/40 pl-9 pr-12 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:border-transparent transition-all"
-          />
-          <div className="absolute top-1.5 right-2 flex items-center gap-0.5 rounded border border-border/50 bg-secondary px-1.5 py-0.5 text-[10px] font-semibold text-muted-foreground select-none">
-            <Command className="h-2.5 w-2.5" />
-            <span>K</span>
-          </div>
+        {/* Breadcrumb path */}
+        <div className="hidden sm:flex items-center gap-2 text-text-secondary font-label-md text-label-md min-w-0 truncate">
+          <Home className="h-4 w-4 shrink-0 text-text-secondary hover:text-text-primary transition-colors cursor-pointer" />
+          <ChevronRight className="h-3.5 w-3.5 text-border-base shrink-0" />
+          <span>Dashboard</span>
+          <ChevronRight className="h-3.5 w-3.5 text-border-base shrink-0" />
+          <span className="text-text-primary font-bold truncate">{getBreadcrumbTitle()}</span>
         </div>
       </div>
 
-      {/* Right-side quick tools */}
-      <div className="flex items-center gap-3">
-        {/* Quick launch create action */}
-        <button className="hidden sm:flex h-9 items-center gap-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 px-3 text-xs font-semibold text-white shadow-md shadow-indigo-600/20 active:scale-95 transition-all focus-visible:ring-2 focus-visible:ring-indigo-500">
-          <Plus className="h-3.5 w-3.5" />
-          <span>New Pipeline</span>
-        </button>
+      {/* Right side: Search, Theme Toggle, Actions */}
+      <div className="flex items-center gap-4 shrink-0">
+        
+        {/* Command Search Box */}
+        <div className="relative hidden md:flex items-center">
+          <Search className="absolute left-3.5 h-4.5 w-4.5 text-text-secondary" />
+          <input
+            type="text"
+            placeholder="Search components..."
+            className="bg-background-chrome/50 border border-border-base rounded-full h-8 pl-10 pr-4 text-label-md font-label-md w-48 lg:w-60 focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all text-text-primary"
+          />
+        </div>
 
-        {/* Support tool */}
-        <button 
-          className="flex h-9 w-9 items-center justify-center rounded-lg border border-border/40 bg-card hover:bg-accent text-muted-foreground hover:text-foreground transition-colors"
-          aria-label="Help & Documentation"
-        >
-          <HelpCircle className="h-4 w-4" />
-        </button>
-
-        {/* Notifications */}
-        <button 
-          className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-border/40 bg-card hover:bg-accent text-muted-foreground hover:text-foreground transition-colors"
-          aria-label="View notifications"
-        >
-          <Bell className="h-4 w-4" />
-          <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-indigo-500 ring-2 ring-card" />
-        </button>
-
-        {/* Theme toggler */}
+        {/* Theme switcher */}
         <button
           onClick={toggleTheme}
-          className="flex h-9 w-9 items-center justify-center rounded-lg border border-border/40 bg-card hover:bg-accent text-muted-foreground hover:text-foreground transition-colors"
+          className="flex h-8 w-8 items-center justify-center rounded-lg border border-border-base bg-background-chrome/40 hover:bg-surface-hover text-text-secondary hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container cursor-pointer shrink-0"
           aria-label="Toggle dark/light theme"
         >
           {currentTheme === "dark" ? (
-            <Sun className="h-4 w-4 text-amber-400" />
+            <Sun className="h-4.5 w-4.5 text-amber-400" />
           ) : (
-            <Moon className="h-4 w-4 text-indigo-400" />
+            <Moon className="h-4.5 w-4.5 text-primary-container" />
           )}
         </button>
 
-        {/* Sparkles visual status banner */}
-        <div className="hidden items-center gap-1.5 rounded-full border border-indigo-500/20 bg-indigo-500/5 px-2.5 py-1 text-xs text-indigo-400 md:flex">
-          <Sparkles className="h-3.5 w-3.5 animate-pulse" />
-          <span className="font-medium">Lumina AI Connected</span>
-        </div>
+        {/* Copy Component Primary Action */}
+        <button 
+          onClick={handleCopyCode}
+          className="h-8 px-4 bg-primary-container text-background-canvas rounded-lg font-label-md text-label-md font-bold uppercase tracking-wider cyan-glow transition-all active:scale-95 flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-container cursor-pointer"
+        >
+          {copied ? (
+            <>
+              <Check className="h-3.5 w-3.5 shrink-0" />
+              <span>Copied!</span>
+            </>
+          ) : (
+            <>
+              <Copy className="h-3.5 w-3.5 shrink-0" />
+              <span>Copy Component</span>
+            </>
+          )}
+        </button>
       </div>
+
     </header>
   );
 }

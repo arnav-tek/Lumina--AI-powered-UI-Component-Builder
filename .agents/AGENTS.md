@@ -36,3 +36,16 @@ This document outlines key visual, architectural, and component conventions that
 - **No pure black backgrounds**: Avoid `#000000` canvas to reduce eye strain and look more professional.
 - **No default browser focus rings**: Always override with customized theme rings.
 - **No layout shift (CLS)**: Always reserve spacing or use skeletal loading loaders for asynchronous components.
+
+## 🛠️ Technology Stack Guidelines
+
+When developing features, always adhere to the following technology stack:
+- **Core Framework & Language**: Next.js 15, TypeScript
+- **Styling & UI**: Tailwind CSS, shadcn/ui, Magic UI, Aceternity UI, Framer Motion
+- **Editor & Playground**: Monaco Editor, Sandpack
+- **Database & ORM**: Prisma, PostgreSQL
+- **Authentication**: Auth.js
+- **File Uploads**: UploadThing
+- **State Management**: Zustand
+- **Form Handling & Validation**: React Hook Form, Zod
+- **Services**: Stripe (Payments), Resend (Emails)
